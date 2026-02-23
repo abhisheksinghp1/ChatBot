@@ -1,137 +1,188 @@
-__engine__
+## ✅ Line 1
 
-👉 engine SQLAlchemy ka main database connection object hota hai.
+```
+frombackend.databaseimportengine,Base,SessionLocal
+```
+
+### 🔹 `from backend.database`
+
+Iska matlab:
+
+- `backend` ek folder (package) hai.
+- Uske andar `database.py` naam ki file hai.
+- Hum us file se kuch cheeze import kar rahe hain.
+
+---
+
+### 🔹 `engine`
+
+👉 `engine` SQLAlchemy ka main database connection object hota hai.
 
 Example:
 
-engine = create_engine(DATABASE_URL)
+```
+engine=create_engine(DATABASE_URL)
+```
 
 Iska kaam:
 
-Database se connect karna
-
-Queries ko execute karna
-
-Tables create karna
+- Database se connect karna
+- Queries ko execute karna
+- Tables create karna
 
 💡 Simple language:
-Engine = Database connection manager
 
-__Base__
+**Engine = Database connection manager**
 
-👉 Base SQLAlchemy ka base class hota hai jisse hum models banate hain.
+---
+
+### 🔹 `Base`
+
+👉 `Base` SQLAlchemy ka base class hota hai jisse hum models banate hain.
 
 Example:
 
-Base = declarative_base()
+```
+Base=declarative_base()
+```
 
 Phir model aise banta hai:
 
-class User(Base):
-    __tablename__ = "users"
+```
+classUser(Base):
+__tablename__="users"
+```
 
 💡 Simple language:
-Base = Template jisse tables banenge
 
+**Base = Template jisse tables banenge**
 
-__SessionLocal__
+---
+
+### 🔹 `SessionLocal`
 
 👉 Ye database session banane ke liye use hota hai.
 
 Example:
 
-SessionLocal = sessionmaker(bind=engine)
+```
+SessionLocal=sessionmaker(bind=engine)
+```
 
 Session ka kaam:
 
-Database me data add/update/delete karna
-
-Query run karna
-
-Transaction manage karna
+- Database me data add/update/delete karna
+- Query run karna
+- Transaction manage karna
 
 💡 Simple language:
-SessionLocal = Database se baat karne ka temporary connection
 
-__✅ Line 2__
-from backend import models, schemas, auth
+**SessionLocal = Database se baat karne ka temporary connection**
 
-Yaha hum backend folder ke andar se 3 files import kar rahe hain:
+---
 
-__🔹 models__
+# ✅ Line 2
 
-👉 models.py file me database tables define hoti hain.
+```
+frombackendimportmodels,schemas,auth
+```
+
+Yaha hum `backend` folder ke andar se 3 files import kar rahe hain:
+
+---
+
+## 🔹 `models`
+
+👉 `models.py` file me database tables define hoti hain.
 
 Example:
 
-class User(Base):
-    __tablename__ = "users"
-    id = Column(Integer, primary_key=True)
+```
+classUser(Base):
+__tablename__="users"
+id=Column(Integer,primary_key=True)
+```
 
 💡 Models = Database tables ka structure
 
-__🔹 schemas__
+---
 
-👉 schemas.py me Pydantic models hote hain.
+## 🔹 `schemas`
+
+👉 `schemas.py` me Pydantic models hote hain.
 
 Ye:
 
-API request validate karte hain
-
-Response format define karte hain
+- API request validate karte hain
+- Response format define karte hain
 
 Example:
 
-class UserCreate(BaseModel):
-    username: str
-    password: str
+```
+classUserCreate(BaseModel):
+username:str
+password:str
+```
 
 💡 Schemas = Data validation & API structure
 
-__🔹 auth__
+---
 
-👉 auth.py me authentication logic hota hai.
+## 🔹 `auth`
+
+👉 `auth.py` me authentication logic hota hai.
 
 Jaise:
 
-Password hashing
-
-JWT token generation
-
-Login validation
+- Password hashing
+- JWT token generation
+- Login validation
 
 💡 Auth = Security system
 
-____✅ Line 3____
-from backend.chatbot import chatbot_response
-__🔹 backend.chatbot__
+---
 
-Ye chatbot.py file hai backend folder me.
+# ✅ Line 3
 
-__🔹 chatbot_response__
+```
+frombackend.chatbotimportchatbot_response
+```
+
+### 🔹 `backend.chatbot`
+
+Ye `chatbot.py` file hai backend folder me.
+
+---
+
+### 🔹 `chatbot_response`
 
 Ye ek function hoga jo chatbot ka reply generate karta hai.
 
 Example:
 
-def chatbot_response(message: str):
-    return "Hello"
-___
-__Final Summary (Simple Flow)__
+```
+defchatbot_response(message:str):
+return"Hello"
+```
 
-Import =>	Kaam
+💡 Iska kaam:
 
-engine => Database connection
+User ka message lena
 
-Base => Table template
+→ Process karna
 
+→ Reply dena
 
-SessionLocal  =>Database session
+---
 
-models  => Database tables
+# 🔥 Final Summary (Simple Flow)
 
-schemas =>	API data validation
-
-auth => Login / JWT / Security
-
-chatbot_response => Bot ka reply function
+| Import | Kaam |
+| --- | --- |
+| engine | Database connection |
+| Base | Table template |
+| SessionLocal | Database session |
+| models | Database tables |
+| schemas | API data validation |
+| auth | Login / JWT / Security |
+| chatbot_response | Bot ka reply function |
